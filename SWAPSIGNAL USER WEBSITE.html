@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071116">
+<title>SWAPSIGNAL | Trade. Shop. Repeat.</title>
+<style>
+:root{--bg:#071116;--panel:#0b1b21;--panel2:#0e242b;--line:#20434c;--text:#eaf7f7;--muted:#91aeb5;--cyan:#35e5df;--green:#65e6a5;--yellow:#ffbd59;--red:#ff7a6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17404a 0,#071116 55%) fixed;color:var(--text);font:15px/1.5 Inter,system-ui,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1200px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.logo{font-size:18px;font-weight:900;letter-spacing:2px}.logo span{color:var(--cyan)}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.6px}
+.hero .eyebrow,.section-head .eyebrow,section>.eyebrow{font-size:11px;letter-spacing:2px}
+.wallet{background:#0d2630;border:1px solid #23636a;border-radius:14px;padding:9px 15px;text-align:right;transition:.2s}.wallet:hover{border-color:var(--cyan)}
+.wallet small{display:block;color:var(--muted);font-size:11px;letter-spacing:.6px}.wallet strong{font-size:19px;color:var(--cyan)}
+.nav{position:sticky;top:0;z-index:3;display:flex;gap:8px;padding:12px 22px;margin:0 -22px;background:#071116e6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);align-items:center;overflow-x:auto;flex-wrap:nowrap}
+.nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:10px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;white-space:nowrap;display:flex;gap:7px;align-items:center;transition:.2s}
+.nav button i{font-style:normal;color:var(--cyan);opacity:.85}
+.nav button:hover{border-color:#368c92;color:var(--text)}
+.nav button.active{background:#0f3a40;border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px #35e5df33}
+.nav .live{margin-left:auto;padding-left:14px;white-space:nowrap;font:10px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--green)}
+.nav .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-right:6px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}@keyframes scroll{to{transform:translateX(-50%)}}
+.hero{padding:26px 0 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:620px}
+.hero-card{background:linear-gradient(135deg,#0f3a40,#0b1b21);border:1px solid #23636a;border-radius:20px;padding:22px;min-height:160px}
+.hero-card .big{font-size:30px;font-weight:900;color:var(--cyan);letter-spacing:1px}.hero-card p{margin:2px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:2px solid #35e5df66;padding:14px;border-radius:13px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.feed{overflow:hidden;white-space:nowrap;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0 0 6px}
+.feed-in{display:inline-block;padding:10px 0;animation:scroll 45s linear infinite}
+.feed span{margin:0 24px;font:11px ui-monospace,Menlo,monospace;color:var(--muted)}.feed b{color:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 13px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.search{width:min(100%,300px);background:#08171c;border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:10px;outline:none;transition:.2s}
+.search:focus,select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 18px #35e5df33}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.category{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--text);transition:.18s;position:relative}
+.category:hover,.category.selected{border-color:var(--cyan);background:#0f3a40;transform:translateY(-2px);box-shadow:inset 0 0 22px #35e5df1f}
+.category .emoji{font-size:24px;display:block;margin-bottom:7px}.category b{display:block}.category small{color:var(--muted)}
+.category::after{content:"›";position:absolute;right:14px;top:10px;color:var(--cyan);opacity:0;transition:.2s}.category:hover::after,.category.selected::after{opacity:1;right:10px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.product{background:linear-gradient(160deg,#0e242b,#0b1b21);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;min-height:190px;transition:.2s}
+.product:hover{border-color:#368c92;box-shadow:0 0 22px #35e5df22;transform:translateY(-3px)}
+.product .pic{height:54px;width:54px;border-radius:14px;background:#12333b;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.product h3{font-size:16px;margin:0 0 3px}.product p{color:var(--muted);font-size:12px;margin:0 0 12px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font:10px ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:-4px 0 4px}.meta span{border:1px solid var(--line);padding:3px 6px;border-radius:4px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}.price{font-weight:800}.price small{color:var(--muted);font-weight:500}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(100deg,#35ded7,#65e6a5);color:#042024;font-weight:800;transition:.2s}
+.btn:hover{filter:brightness(1.1);box-shadow:0 0 18px #35e5df55;transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.secondary{background:#102d34;color:var(--cyan);border:1px solid #23636a}.btn.secondary:hover{border-color:var(--cyan)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;margin:15px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field select,.field input{width:100%;padding:12px;background:#08171c;border:1px solid var(--line);color:var(--text);border-radius:10px;transition:.2s}
+.field select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.estimate{background:#0a2a30;border:1px solid #23636a;border-radius:14px;padding:16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.estimate strong{font-size:26px;color:var(--cyan)}
+.notice{color:var(--muted);font-size:12px}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.trust-item{background:#08171c;border:1px solid var(--line);border-radius:13px;padding:15px;transition:.2s}.trust-item:hover{border-color:#368c92}.trust-item b{display:block;margin-bottom:4px}.trust-item p{color:var(--muted);font-size:13px;margin:0}
+.score{font-size:32px;color:var(--green);font-weight:900}
+.pickup{background:linear-gradient(110deg,#0f3a40,#0b1b21);border:1px solid #2f7a73;border-radius:14px;padding:16px;margin-top:14px}.pickup b{color:var(--cyan)}
+.history{display:grid;gap:9px}.history-row{display:flex;justify-content:space-between;gap:12px;background:#08171c;padding:12px;border-radius:10px;border:1px solid var(--line);transition:.2s}.history-row:hover{border-color:#368c92}
+.positive{color:var(--green)}.negative{color:var(--yellow)}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.plan{margin:0}.plan.cur{border-color:var(--cyan);box-shadow:0 0 20px #35e5df33}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.pr span{color:var(--muted)}.pr b{text-align:right;font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0d2630;color:var(--text);border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 30px #0008;z-index:5;display:none;max-width:90%;text-align:center}
+.modal-back{position:fixed;inset:0;background:#02080ccc;display:none;place-items:center;padding:18px;z-index:4;backdrop-filter:blur(6px)}
+.modal{width:min(100%,440px);background:var(--panel);border:1px solid #23636a;border-radius:18px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 0 40px #35e5df22}
+.modal h3{margin-top:0}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions>*{flex:1}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:700px){.shell{padding:14px}.nav{margin:0 -14px;padding:10px 14px}.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.form-grid,.trust-grid{grid-template-columns:1fr}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}.top{align-items:flex-start}.wallet{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">SWAP<span>SIGNAL</span></div><div class="eyebrow">TRADE. SHOP. REPEAT.</div></div>
+ <div class="wallet"><small>YOUR CREDIT BALANCE</small><strong><span id="balance">120</span> SC</strong></div>
+</header>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-page="home"><i>⌂</i>Overview</button><button data-page="shop"><i>▦</i>Shop</button><button data-page="trade"><i>⇄</i>Trade in</button><button data-page="trust"><i>◈</i>Trust centre</button><button data-page="activity"><i>☰</i>Activity</button><button data-page="plans"><i>★</i>Membership</button><span class="live">SYSTEM ONLINE</span>
+</nav>
+<main>
+<section id="page-home">
+ <div class="hero"><div><div class="eyebrow">A SMARTER WAY TO EXCHANGE</div><h2>Your unused things<br><span style="color:var(--cyan)">have new value.</span></h2><p>Trade in items you no longer need, receive digital credits, and use them to shop across the platform. One simple cycle. Less waste.</p><button class="btn" onclick="showPage('trade')">Start a trade →</button> <button class="btn secondary" onclick="showPage('shop')">Explore shop</button></div>
+ <div class="hero-card"><div class="eyebrow">THE EXCHANGE LOOP</div><div class="big">TRADE → EARN → SHOP</div><p>Items are checked, valued and prepared for their next owner.</p><p class="notice">Demo experience · no real orders or drone dispatches</p></div></div>
+ <div class="stats"><div class="stat"><b>27</b><span>Product categories</span></div><div class="stat"><b id="totalItems">540</b><span>Items to explore</span></div><div class="stat"><b>Same day</b><span>Simulated drone pickup</span></div></div>
+ <div class="feed"><div class="feed-in"><span><b>●</b> SS-4F2A · Camera drone traded · +38 SC</span><span><b>●</b> SS-91CD · Telescope purchased · drone delivery</span><span><b>●</b> SS-7B10 · Yoga mat traded · +12 SC</span><span><b>●</b> SS-C3E8 · Smart lock purchased · express</span><span><b>●</b> SS-22AF · Sneakers traded · +17 SC</span><span><b>●</b> SS-4F2A · Camera drone traded · +38 SC</span><span><b>●</b> SS-91CD · Telescope purchased · drone delivery</span><span><b>●</b> SS-7B10 · Yoga mat traded · +12 SC</span><span><b>●</b> SS-C3E8 · Smart lock purchased · express</span><span><b>●</b> SS-22AF · Sneakers traded · +17 SC</span></div></div>
+ <div class="section-head"><div><h2>Browse categories</h2><p>Choose a category to see items available to buy or trade.</p></div><input class="search" id="homeSearch" placeholder="Search items or categories…" oninput="searchAll(this.value)"></div>
+ <div class="categories" id="homeCategories"></div>
+ <div class="section-head"><div><h2>Popular picks</h2><p>A few items from the catalogue.</p></div></div><div class="products" id="featured"></div>
+</section>
+<section id="page-shop" class="hidden">
+ <button class="btn secondary hidden" id="backBtn" onclick="backToCategories()" style="margin-top:6px">← Back to categories</button>
+ <div class="section-head"><div><div class="eyebrow" id="shopEyebrow">THE MARKETPLACE</div><h2 id="shopTitle">All items</h2><p id="shopCount"></p></div><input class="search" id="shopSearch" placeholder="Search the catalogue…" oninput="renderShop()"></div>
+ <div class="categories" id="shopCategories"></div><div class="products" id="shopProducts"></div>
+</section>
+<section id="page-trade" class="hidden">
+ <div class="eyebrow">TURN UNUSED INTO USEFUL</div><h2>Trade in an item</h2><p class="notice">Choose the closest match. The estimate is a demo value; final credit depends on an inspection.</p>
+ <div class="panel"><div class="form-grid">
+ <div class="field"><label for="tradeCategory">Category</label><select id="tradeCategory" onchange="updateTradeItems()"></select></div>
+ <div class="field"><label for="tradeItem">Item</label><select id="tradeItem" onchange="estimateTrade()"></select></div>
+ <div class="field"><label for="condition">Condition</label><select id="condition" onchange="estimateTrade()"><option value="1.2">Like new</option><option value="1" selected>Good</option><option value=".7">Fair</option></select></div>
+ <div class="field"><label for="notes">Extra details (optional)</label><input id="notes" placeholder="e.g. includes original accessories"></div>
+ <div class="field"><label for="payout">Get paid in</label><select id="payout" onchange="estimateTrade()"><option value="credits">SwapCredits (best value)</option><option value="cash">Cash (lower value)</option></select></div>
+ </div>
+ <div class="estimate"><div><div class="notice">ESTIMATED TRADE VALUE</div><strong id="tradeValue">25 SC</strong><div class="notice">Final value confirmed after inspection.</div></div><button class="btn" onclick="confirmTrade()">Confirm trade</button></div></div>
+ <div class="panel"><h3>What happens next?</h3><div class="trust-grid"><div class="trust-item"><b>1. Request created</b><p>Your item and condition are recorded in this demo.</p></div><div class="trust-item"><b>2. Pickup scheduled</b><p>A simulated pickup message appears after confirmation.</p></div><div class="trust-item"><b>3. Item inspected</b><p>Condition and ownership are checked before approval.</p></div><div class="trust-item"><b>4. Credits added</b><p>Credits are added after the item passes inspection.</p></div></div><p class="notice">In this demo, credits are added only after the simulated pickup confirmation. A real service would also inspect the item before approving the final value.</p></div>
+ <div id="pickupMessage"></div>
+</section>
+<section id="page-trust" class="hidden">
+ <div class="eyebrow">SAFETY &amp; TRANSPARENCY</div><h2>Trust centre</h2><p class="notice">Trust should be earned through clear rules, verified exchanges and accountable service.</p>
+ <div class="panel"><div class="score">98/100</div><b>Demo platform trust indicator</b><p class="notice">Illustrative score for the prototype, not a real customer rating or audited certification.</p></div>
+ <div class="trust-grid">
+ <div class="trust-item"><b>✔ Verified exchange records</b><p>Each request receives a transaction reference so both sides can track what was agreed.</p></div>
+ <div class="trust-item"><b>✔ Item condition checks</b><p>Items are inspected and graded before final approval. Any defects should be disclosed.</p></div>
+ <div class="trust-item"><b>✔ Clear credit values</b><p>The estimated value is shown before confirmation. Final values require inspection and customer approval.</p></div>
+ <div class="trust-item"><b>✔ Pickup status updates</b><p>Pickup and delivery status should be visible, with proof of collection and handover.</p></div>
+ <div class="trust-item"><b>✔ User ratings</b><p>In a live service, completed exchanges can be rated by both parties to build a useful reputation history.</p></div>
+ <div class="trust-item"><b>✔ Fair dispute process</b><p>Users should be able to report missing items, incorrect grading or a failed pickup and request a review.</p></div>
+ </div>
+ <div class="pickup"><b>Drone pickup promise (prototype)</b><p style="margin:5px 0 0">After a trade request, the demo displays: “A drone will pick it up today.” This is a simulated message only. No real drone is dispatched.</p></div>
+</section>
+<section id="page-activity" class="hidden">
+ <div class="eyebrow">YOUR ACCOUNT</div><h2>Activity</h2><p class="notice">Your recent demo purchases and trade-ins appear here.</p><div id="history" class="history"></div>
+</section>
+<section id="page-plans" class="hidden">
+ <div class="eyebrow">YOUR MEMBERSHIP</div><h2>Membership</h2>
+ <div class="panel" id="currentPlan"></div>
+ <div class="section-head"><div><h2>Upgrade your plan</h2><p>Plans last 6 months. Prototype only: no real payment is taken.</p></div></div>
+ <div class="plans" id="planGrid"></div>
+</section>
+</main>
+<footer><span>SWAPSIGNAL · Trade. Shop. Repeat.</span><span>Prototype only · No real payments, orders, pickups or drone dispatches.</span></footer>
+</div>
+<div class="modal-back" id="modal"><div class="modal"><h3 id="modalTitle">Confirm purchase</h3><p id="modalText"></p><div class="field"><label for="coName">Full name</label><input id="coName" placeholder="Your name"></div><div class="field" style="margin-top:10px"><label for="coAddr">Delivery address</label><input id="coAddr" placeholder="Street, building, city"></div><div class="field" style="margin:10px 0"><label for="coShip">Delivery option</label><select id="coShip"><option value="20">Drone · same day · 20 QAR</option><option value="12">Express · 2 days · 12 QAR</option><option value="5">Standard · 1 week · 5 QAR</option></select></div><div id="paymentChoice" class="field"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option value="credits">Credits</option><option value="cash">Cash</option><option value="mixed">Credits + cash</option></select></div><div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" id="modalConfirm">Confirm</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const catalogue = [
+["Gaming","🎮",["Controller","Headset","Gaming keyboard","Gaming mouse","Game disc","Handheld console","Gaming chair","Mouse pad","Charging dock","Console stand"]],
+["Electronics","🔌",["Wireless earbuds","Speaker","Tablet","Laptop","Keyboard","Power bank","Smartwatch","Webcam","Monitor","USB drive"]],
+["Sports","⚽",["Football","Basketball","Tennis racket","Volleyball","Cricket bat","Skipping rope","Sports gloves","Shin guards","Water bottle","Sports net"]],
+["Clothing","👕",["T-shirt","Jacket","Hoodie","Jeans","Shorts","Tracksuit","Sweater","Uniform","Raincoat","Cap"]],
+["Footwear","👟",["Sneakers","Running shoes","Sandals","School shoes","Sports shoes","Boots","Slippers","Formal shoes","Slides","Hiking shoes"]],
+["Books","📚",["Novel","Comic book","Dictionary","Atlas","Story collection","Reference book","Biography","Encyclopedia","Workbook","Language book"]],
+["Stationery","✏️",["Calculator","Notebook","Pen set","Pencil case","Geometry set","School bag","Desk organiser","Art paper","Markers","Stapler"]],
+["Toys","🧸",["Building blocks","Board game","Puzzle","Toy car","Action figure","Doll","Stuffed toy","Remote toy","Craft kit","Card game"]],
+["Home appliances","🏠",["Desk lamp","Fan","Toaster","Blender","Iron","Vacuum cleaner","Air purifier","Rice cooker","Electric kettle","Heater"]],
+["Kitchen","🍽️",["Lunch box","Cookware set","Water jug","Food container","Cutlery set","Mug set","Chopping board","Thermos","Baking tray","Kitchen scale"]],
+["Accessories","🎒",["Backpack","Wallet","Watch","Sunglasses","Belt","Key holder","Travel pouch","Phone case","Umbrella","Card holder"]],
+["Musical instruments","🎸",["Acoustic guitar","Keyboard instrument","Ukulele","Drum pad","Flute","Violin","Music stand","Microphone","Instrument case","Metronome"]],
+["Fitness","💪",["Yoga mat","Dumbbells","Resistance bands","Exercise ball","Foam roller","Pull-up bar","Gym gloves","Step platform","Jump rope","Fitness mat"]],
+["Travel","🧳",["Suitcase","Travel bag","Neck pillow","Packing cubes","Travel adapter","Luggage scale","Toiletry bag","Passport holder","Travel blanket","Day pack"]],
+["Collectibles","🏆",["Trading cards","Collectible figure","Model vehicle","Miniature set","Coin album","Display case","Souvenir","Limited print","Collector book","Vintage ornament"]],
+["Outdoor & garden","🌿",["Camping tent","Sleeping bag","Camping chair","Torch","Garden tools","Plant pot","Watering can","Picnic mat","Cooler box","Hiking poles"]],
+["Drones & robotics","🚁",["Camera drone","FPV goggles","Robot kit","Drone battery","Remote controller","Propeller set","Robot vacuum","Coding robot","Gimbal","Landing pad"]],
+["EV & mobility","⚡",["Electric scooter","E-bike helmet","Charging cable","Dash cam","Phone mount","Car vacuum","Tire inflator","Bike lights","Skateboard","Kick scooter"]],
+["Space & science","🔭",["Telescope","Star map","Microscope","Science kit","Globe","Binoculars","Planetarium lamp","Rocket model","Chemistry set","Lab goggles"]],
+["Smart home","💡",["Smart bulb","Smart plug","Security camera","Video doorbell","Smart speaker","Thermostat","Motion sensor","Hub","LED strip","Smart lock"]],
+["Art & craft","🎨",["Paint set","Easel","Sketchbook","Clay kit","Brush set","Sewing kit","Knitting set","Canvas pack","Calligraphy set","Craft scissors"]],
+["Tools & DIY","🛠️",["Cordless drill","Tool box","Screwdriver set","Spirit level","Tape measure","Hammer","Wrench set","Soldering iron","Workbench light","Safety goggles"]],
+["Pet supplies","🐾",["Pet carrier","Dog leash","Cat tree","Pet bowl","Pet bed","Fish tank","Grooming brush","Chew toys","Bird cage","Pet harness"]],
+["Beauty & care","🧴",["Hair dryer","Electric shaver","Makeup kit","Perfume","Skincare set","Hair straightener","Mirror","Trimmer","Nail kit","Toothbrush set"]],
+["Photography","📷",["DSLR camera","Lens","Tripod","Camera bag","Ring light","Memory card","Flash unit","Photo printer","Filter set","Camera strap"]],
+["Baby & kids","👶",["Stroller","Baby monitor","Car seat","High chair","Baby carrier","Play mat","Bottle set","Kids bike","Diaper bag","Night light"]],
+["Office & workspace","💼",["Standing desk","Office chair","Monitor stand","Desk mat","Whiteboard","Label printer","Shredder","Document tray","Laptop stand","Headset stand"]]
+];
+const extra={"Gaming":["Racing wheel","Arcade stick","VR headset","Capture card","Gaming monitor","Controller grips","Game storage case","Console cooling fan","Streaming light","Gaming desk"],
+"Electronics":["Bluetooth tracker","Portable charger","E-reader","Noise-cancelling headphones","Soundbar","Projector","Wireless charger","HDMI cable","Smart display","Action camera"],
+"Sports":["Badminton racket","Table tennis paddle","Baseball glove","Rugby ball","Golf clubs","Swim goggles","Hockey stick","Boxing gloves","Cycling helmet","Referee whistle"],
+"Clothing":["Polo shirt","Leggings","Winter coat","Scarf","Dress shirt","Cardigan","Pyjamas","Swim shorts","Vest","Gloves"],
+"Footwear":["Loafers","Football boots","Flip-flops","Ankle boots","Basketball shoes","Slip-ons","Platform shoes","Water shoes","Dance shoes","Work boots"],
+"Books":["Cookbook","Poetry anthology","Textbook","Manga volume","Picture book","Travel guide","Science book","History book","Puzzle book","Audiobook CD"],
+"Stationery":["Highlighters","Sticky notes","Binder","Ruler set","Fountain pen","Paper clips box","Planner","Index cards","Glue sticks","Whiteboard markers"],
+"Toys":["Plush robot","Water gun","Kite","Model train","Magic kit","Toy kitchen","RC helicopter","Jigsaw 1000pc","Play dough set","Yo-yo"],
+"Home appliances":["Microwave","Washing machine","Dehumidifier","Steam cleaner","Coffee machine","Air fryer","Sandwich maker","Humidifier","Oven","Food processor"],
+"Kitchen":["Frying pan","Knife set","Colander","Measuring cups","Rolling pin","Salad bowl","Pitcher","Spice rack","Apron","Peeler set"],
+"Accessories":["Bracelet","Necklace","Earrings","Hair clips","Tote bag","Hat","Lanyard","Coin purse","Tie","Cufflinks"],
+"Musical instruments":["Electric guitar","Bass guitar","Harmonica","Tambourine","Cajon","Piano stool","Guitar strings","Guitar pedal","Saxophone","Trumpet"],
+"Fitness":["Kettlebell","Weight bench","Ab roller","Treadmill","Exercise bike","Barbell set","Push-up bars","Medicine ball","Wrist wraps","Balance board"],
+"Travel":["Passport cover","Compression socks","Sleep mask","Travel kettle","Packing folders","Carry-on suitcase","Money belt","Luggage lock","Hard-shell case","Travel journal"],
+"Collectibles":["Postage stamps","Vinyl record","Enamel pins","Comic first edition","Snow globe","Antique clock","Poster print","Bobblehead","Medal display","Sticker album"],
+"Outdoor & garden":["Hammock","Bird feeder","Fire pit","Compass","Rain poncho","Lantern","Garden hose","Pruning shears","Wheelbarrow","Folding table"],
+"Drones & robotics":["Drone case","ND filter set","Robot arm kit","Line-follower robot","Servo pack","Sensor kit","Propeller guards","Mini drone","Drone controller strap","Charging hub"],
+"EV & mobility":["Scooter helmet","Bike lock","Portable EV charger","Car charger","Hoverboard","Electric skateboard","Bike pump","Reflective vest","Car phone holder","Tire gauge"],
+"Space & science":["Moon lamp","Constellation poster","Magnet kit","Periscope kit","Star projector","Crystal growing kit","Microscope slides","Solar system model","Weather station","Rock collection"],
+"Smart home":["Smart curtain motor","Smart blinds","Smoke detector","Water leak sensor","Smart radiator valve","Wi-Fi extender","Smart switch","Door sensor","Smart remote","Garden sensor"],
+"Art & craft":["Watercolor set","Acrylic paints","Origami paper","Pottery wheel","Charcoal set","Glue gun","Embroidery kit","Sculpting tools","Drawing tablet","Beading kit"],
+"Tools & DIY":["Circular saw","Pliers set","Utility knife","Stud finder","Ladder","Sander","Drill bits","Clamp set","Work gloves","Multimeter"],
+"Pet supplies":["Pet fountain","Litter box","Scratching post","Dog crate","Pet camera","Pet stroller","Cat toys","Dog jacket","Aquarium filter","Treat dispenser"],
+"Beauty & care":["Facial steamer","Hair brush","Nail polish set","Face roller","Razor set","Body lotion","Sunscreen","Electric toothbrush","Massage gun","Bath set"],
+"Photography":["Camera gimbal","Lens hood","Backdrop","Softbox","Light meter","Photo album","Battery grip","Reflector","Selfie stick","Instant camera"],
+"Baby & kids":["Teething toys","Baby swing","Crib mobile","Bath tub","Baby gate","Bibs set","Pacifier set","Baby blanket","Kids tent","Rocking chair"],
+"Office & workspace":["Ergonomic mouse","Footrest","Cable organiser","Wireless presenter","Paper trimmer","Laminator","Bookshelf","Filing cabinet","Desk fan","Whiteboard eraser"]};
+catalogue.forEach(c=>c[2].push(...(extra[c[0]]||[])));
+const drop=new Set(["Console stand","Arcade stick","Controller grips","Game storage case","Console cooling fan","Racing wheel","Bluetooth tracker","E-reader","Smart display","Shin guards","Sports net","Referee whistle","Leggings","Pyjamas","Geometry set","Binder","Index cards","Glue sticks","Action figure","Remote toy","Craft kit","Magic kit","Toy kitchen","RC helicopter","Play dough set","Colander","Measuring cups","Rolling pin","Peeler set","Belt","Key holder","Travel pouch","Card holder","Lanyard","Tie","Cufflinks","Instrument case","Guitar strings","Guitar pedal","Exercise ball","Foam roller","Pull-up bar","Step platform","Fitness mat","Ab roller","Push-up bars","Medicine ball","Wrist wraps","Balance board","Money belt","Collectible figure","Miniature set","Display case","Souvenir","Limited print","Vintage ornament","Enamel pins","Comic first edition","Bobblehead","Wheelbarrow","Folding table","Gimbal","Landing pad","ND filter set","Servo pack","Periscope kit","Hub","Smart switch","Smart remote","Charcoal set","Glue gun","Sculpting tools","Stud finder","Sander","Chew toys","Pet harness","Pet fountain","Treat dispenser","Backdrop","Softbox","Reflector","Flash unit","Photo printer","Filter set","Selfie stick","Footrest","Wireless presenter"]);
+catalogue.forEach(c=>{c[2]=c[2].filter(n=>!drop.has(n))});
+const prices = [70,55,65,45,35,110,80,25,30,20];
+let balance=120, selectedCategory="All", history=[], pending=null, tradeInProgress=false;
+const $=id=>document.getElementById(id);
+const allItems=()=>catalogue.flatMap((c,ci)=>c[2].map((name,ii)=>({name,cat:c[0],emoji:c[1],price:prices[(ci*3+ii)%prices.length]+(ii%3)*5,credit:Math.max(8,Math.round((prices[(ci*3+ii)%prices.length]+(ii%3)*5)*.48))})));
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showPage(page){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="shop")renderShop();if(page==="activity")renderHistory();if(page==="plans")renderPlans();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="shop")selectedCategory="All";showPage(b.dataset.page)}));
+function categoryButtons(target){$(target).innerHTML=`<button class="category ${selectedCategory==="*"?"selected":""}" onclick="pickCategory('*')"><span class="emoji">✦</span><b>All items</b><small>${catalogue.reduce((s,c)=>s+c[2].length,0)} items</small></button>`+catalogue.map(c=>`<button class="category ${selectedCategory===c[0]?"selected":""}" onclick="pickCategory('${c[0].replace("&","&amp;")}')"><span class="emoji">${c[1]}</span><b>${escapeHTML(c[0])}</b><small>${c[2].length} items</small></button>`).join("");}
+const kw=[["saxophone","🎷"],["kettlebell","🏋️"],["thermostat","🌡️"],["soldering","🔥"],["clamp","🗜️"],["workbench","💡"],["toothbrush","🪥"],["baby monitor","📺"],["pet stroller","🐾"],["solar","🪐"],["dash cam","📹"],["drawing tablet","🖊️"],["facial","💆"],["desk organiser","🗂️"],["grooming","🐕"],["necklace","📿"],["bracelet","📿"],["earrings","💎"],["audiobook","🎧"],["plush","🧸"],["keyboard instrument","🎹"],["vr headset","🥽"],["drone","🚁"],["robot vacuum","🧹"],["robot","🤖"],["propeller","🌀"],["capture card","📼"],["boots","🥾"],["hiking","🥾"],["flip-flops","🩴"],["slippers","🩴"],["sandals","👡"],["loafers","👞"],["shoes","👟"],["sneakers","👟"],["boxing","🥊"],["table tennis","🏓"],["football","⚽"],["basketball","🏀"],["tennis","🎾"],["volleyball","🏐"],["cricket","🏏"],["baseball","⚾"],["rugby","🏉"],["golf","⛳"],["badminton","🏸"],["hockey","🏒"],["goggles","🥽"],["helmet","⛑️"],["skateboard","🛹"],["hoverboard","🛹"],["scooter","🛴"],["bike","🚲"],["tire","🛞"],["headphones","🎧"],["headset","🎧"],["earbuds","🎧"],["smart plug","🔌"],["security","📹"],["doorbell","🔔"],["speaker","🔊"],["soundbar","🔊"],["microphone","🎤"],["keyboard","⌨️"],["mouse","🖱️"],["monitor","🖥️"],["laptop","💻"],["tablet","📱"],["phone","📱"],["smartwatch","⌚"],["watch","⌚"],["webcam","📹"],["camera","📷"],["lens","📷"],["tripod","📷"],["projector","📽️"],["power bank","🔋"],["battery","🔋"],["charg","🔌"],["cable","🔌"],["adapter","🔌"],["usb","💾"],["memory card","💾"],["disc","💿"],["vinyl","💿"],["console","🎮"],["controller","🎮"],["suitcase","🧳"],["luggage","🧳"],["sleeping bag","🛌"],["backpack","🎒"],["school bag","🎒"],["travel bag","🧳"],["bag","👜"],["wallet","👛"],["coin purse","👛"],["coin","🪙"],["sunglasses","🕶️"],["umbrella","☂️"],["hair clips","🎀"],["hat","🎩"],["cap","🧢"],["t-shirt","👕"],["shirt","👔"],["jacket","🧥"],["coat","🧥"],["hoodie","🧥"],["poncho","🧥"],["jeans","👖"],["shorts","🩳"],["sweater","🧶"],["cardigan","🧶"],["dress","👗"],["scarf","🧣"],["gloves","🧤"],["socks","🧦"],["vest","🦺"],["uniform","👔"],["bookshelf","📚"],["notebook","📓"],["sketchbook","📓"],["book","📖"],["novel","📖"],["guide","📖"],["dictionary","📚"],["atlas","🗺️"],["snow globe","🔮"],["globe","🌍"],["map","🗺️"],["planner","📅"],["calculator","🧮"],["fountain pen","🖋️"],["pen set","🖊️"],["pencil case","✏️"],["markers","🖍️"],["highlighters","🖍️"],["stapler","📎"],["paper clips","📎"],["sticky","🗒️"],["ruler","📏"],["scissors","✂️"],["paper","📄"],["blocks","🧱"],["board game","🎲"],["puzzle","🧩"],["jigsaw","🧩"],["card game","🃏"],["trading cards","🃏"],["doll","🪆"],["stuffed","🧸"],["plush","🧸"],["kite","🪁"],["yo-yo","🪀"],["water gun","💦"],["toy car","🚗"],["model train","🚂"],["rocket","🚀"],["lamp","💡"],["bulb","💡"],["fan","🌀"],["toaster","🍞"],["blender","🥤"],["iron","♨️"],["vacuum","🧹"],["air purifier","🌬️"],["rice cooker","🍚"],["kettle","🫖"],["heater","🔥"],["microwave","🍲"],["washing","🧺"],["oven","♨️"],["coffee","☕"],["air fryer","🍟"],["sandwich","🥪"],["humidifier","💧"],["steam","🧼"],["food processor","🍲"],["lunch box","🍱"],["cookware","🍳"],["frying","🍳"],["water bottle","🚰"],["jug","🫗"],["pitcher","🫗"],["container","🥡"],["cutlery","🍴"],["mug","☕"],["knife","🔪"],["chopping","🔪"],["thermos","🥤"],["baking","🥧"],["scale","⚖️"],["apron","🍳"],["spice","🧂"],["bowl","🥣"],["guitar","🎸"],["ukulele","🎸"],["drum","🥁"],["cajon","🥁"],["flute","🪈"],["violin","🎻"],["saxophone","🎷"],["trumpet","🎺"],["piano","🎹"],["tambourine","🪘"],["harmonica","🎶"],["metronome","🎼"],["music stand","🎼"],["yoga","🧘"],["dumbbell","🏋️"],["barbell","🏋️"],["kettlebell","🏋️"],["bench","🏋️"],["resistance","💪"],["rope","🪢"],["treadmill","🏃"],["pillow","🛏️"],["blanket","🛌"],["passport","🛂"],["sleep mask","😴"],["compass","🧭"],["journal","📔"],["packing","📦"],["stamps","📮"],["clock","🕰️"],["medal","🏅"],["poster","🖼️"],["sticker","🏷️"],["album","📔"],["model","🏎️"],["tent","⛺"],["chair","🪑"],["torch","🔦"],["lantern","🏮"],["hose","🚿"],["watering","🚿"],["plant pot","🪴"],["picnic","🧺"],["cooler","🧊"],["hammock","🏝️"],["bird","🐦"],["fire pit","🔥"],["pruning","✂️"],["telescope","🔭"],["binoculars","🔭"],["microscope","🔬"],["chemistry","🧪"],["science kit","🧪"],["magnet","🧲"],["crystal","💎"],["moon","🌙"],["star","⭐"],["weather","🌦️"],["rock coll","🪨"],["thermostat","🌡️"],["valve","🌡️"],["sensor","📡"],["lock","🔒"],["led strip","🌈"],["smoke","🚨"],["wi-fi","📶"],["curtain","🪟"],["blinds","🪟"],["watercolor","🎨"],["paint","🎨"],["easel","🖼️"],["canvas","🖼️"],["clay","🏺"],["pottery","🏺"],["hair brush","💇"],["brush","🖌️"],["sewing","🧵"],["embroidery","🧵"],["knitting","🧶"],["calligraphy","🖋️"],["beading","📿"],["screwdriver","🪛"],["drill","🔧"],["wrench","🔧"],["pliers","🔧"],["tool box","🧰"],["spirit level","📐"],["tape measure","📏"],["hammer","🔨"],["soldering","🔥"],["saw","🪚"],["ladder","🪜"],["clamp","🗜️"],["multimeter","📟"],["leash","🦮"],["cat ","🐈"],["litter","🐈"],["scratching","🐈"],["dog","🐕"],["aquarium","🐠"],["fish","🐟"],["hair dryer","💇"],["straightener","💇"],["shaver","🪒"],["razor","🪒"],["makeup","💄"],["perfume","🧴"],["skincare","🧴"],["lotion","🧴"],["sunscreen","🧴"],["mirror","🪞"],["trimmer","✂️"],["nail","💅"],["toothbrush","🪥"],["massage","💆"],["face roller","💆"],["facial","💆"],["bath","🛁"],["stroller","👶"],["baby","👶"],["bottle","🍼"],["pacifier","🍼"],["crib","🛏️"],["teething","🧸"],["play mat","🧸"],["bib","👶"],["rocking","🪑"],["whiteboard","📋"],["shredder","🗑️"],["tray","🗂️"],["filing","🗄️"],["label","🏷️"],["laminator","📄"],["desk","🖥️"],["light","💡"],["pet","🐾"]];
+function icon(p){const n=p.name.toLowerCase();for(const [k,e] of kw)if(n.includes(k))return e;return p.emoji;}
+function detail(p){let h=0;for(const ch of p.name)h=(h*31+ch.charCodeAt(0))>>>0;return{c:["Like new","Good","Excellent","Fair"][h%4],r:(4+((h>>3)%10)/10).toFixed(1),d:[1,2,3,5,8][h%5]};}
+function productCard(p){return `<article class="product"><div class="pic">${icon(p)}</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.cat)} · ${detail(p).c}</p><div class="meta"><span>★ ${detail(p).r}</span><span>✔ Checked</span><span>${detail(p).d} km</span></div><div class="price-row"><div class="price">${p.price} QAR <small>or ${p.credit} SC</small></div><button class="btn" onclick="buyItem('${escapeHTML(p.name)}','${escapeHTML(p.cat)}',${p.price},${p.credit})">Buy</button></div></article>`;}
+function renderFeatured(){$("featured").innerHTML=allItems().filter((_,i)=>i%30===0).slice(0,8).map(productCard).join("");}
+function renderShop(){let term=($("shopSearch")?.value||"").toLowerCase();let items=allItems().filter(p=>(selectedCategory==="All"||selectedCategory==="*"||p.cat===selectedCategory)&&(`${p.name} ${p.cat}`).toLowerCase().includes(term));const cat=selectedCategory!=="All";const land=!cat&&!term;$("shopTitle").textContent=!cat?"Choose a category":selectedCategory==="*"?"All items":selectedCategory;$("shopEyebrow").textContent=cat?"CATEGORY":"THE MARKETPLACE";$("backBtn").classList.toggle("hidden",!cat);$("shopCategories").classList.toggle("hidden",cat);$("shopCount").textContent=land?catalogue.length+" categories · "+allItems().length+" items":`${items.length} items available in this demo`;$("shopProducts").innerHTML=land?"":items.length?items.map(productCard).join(""):`<div class="empty">No matching items. Try another search.</div>`;categoryButtons("shopCategories");}
+function backToCategories(){selectedCategory="All";$("shopSearch").value="";categoryButtons("homeCategories");renderShop();window.scrollTo({top:0,behavior:"smooth"});}
+function pickCategory(cat){selectedCategory=cat;if($("shopSearch"))$("shopSearch").value="";categoryButtons("homeCategories");showPage("shop");}
+function searchAll(term){let t=term.toLowerCase();let matches=allItems().filter(p=>(p.name+" "+p.cat).toLowerCase().includes(t));$("featured").innerHTML=matches.slice(0,12).map(productCard).join("")||`<div class="empty">No matching items found.</div>`;}
+function buyItem(name,cat,price,credit){pending={name,cat,price,credit};$("modalTitle").textContent="Confirm purchase";$("modalText").textContent=`${name} · ${price} QAR or ${credit} SC. Your current balance is ${balance} SC.`;$("paymentChoice").classList.remove("hidden");$("paymentMethod").value=balance>=credit?"credits":"cash";$("modalConfirm").onclick=completePurchase;$("modal").style.display="grid";}
+function closeModal(){$("modal").style.display="none";}
+function finishPurchase(){let method=$("paymentMethod").value;let p=pending;if(method==="credits"&&balance<p.credit){toast("Not enough credits. Choose cash or mixed payment.");return;}let used=0,cash=0;if(method==="credits")used=p.credit;else if(method==="cash")cash=p.price;else{used=Math.min(balance,p.credit);cash=Math.max(0,p.price-Math.round(p.price*used/p.credit));}balance-=used;$("balance").textContent=balance;history.unshift({type:"Purchase",name:p.name,detail:`${used} SC used · ${cash+Number($("coShip").value)} QAR cash · ${$("coShip").selectedOptions[0].text.split(" · ")[0]} delivery to ${$("coAddr").value}`,amount:-used,ref:makeRef(),t:Date.now()});closeModal();toast("Demo purchase recorded. No payment was taken.");}
+function completePurchase(){const n=$("coName").value.trim(),a=$("coAddr").value.trim();if(!n||!a){toast("Enter your name and delivery address.");return;}if($("paymentMethod").value==="credits"&&balance<pending.credit){toast("Not enough credits. Choose cash or mixed payment.");return;}const b=$("modalConfirm");b.disabled=true;b.textContent="Processing payment…";setTimeout(()=>{finishPurchase();b.disabled=false;b.textContent="Confirm";toast(`Order ${history[0].ref} confirmed · arriving at ${a}`);},1800);}
+function track(h){const s=["Order confirmed","Packed","Out for delivery","Delivered"];const i=Math.min(3,Math.floor((Date.now()-h.t)/8000));return `<div class="notice" style="color:var(--green);margin-top:4px">● ${s[i]}${i<3?" …":" ✓"}</div>`;}
+function makeRef(){return "SS-"+Math.random().toString(36).slice(2,8).toUpperCase();}
+function setupTrade(){$("tradeCategory").innerHTML=catalogue.map(c=>`<option value="${escapeHTML(c[0])}">${escapeHTML(c[0])}</option>`).join("");updateTradeItems();}
+function updateTradeItems(){let cat=catalogue.find(c=>c[0]===$("tradeCategory").value);$("tradeItem").innerHTML=cat[2].map(n=>`<option>${n}</option>`).join("");estimateTrade();}
+let tradeSC=0;function estimateTrade(){let item=$("tradeItem").value;let base=allItems().find(p=>p.name===item)?.credit||20;const sc=Math.max(5,Math.round(base*Number($("condition").value)));tradeSC=sc;$("tradeValue").textContent=$("payout").value==="cash"?Math.round(sc*1.4)+" QAR":sc+" SC";}
+function confirmTrade(){
+ if(tradeInProgress){toast("A pickup is already in progress.");return;}
+ tradeInProgress=true;
+ const name=$("tradeItem").value;
+ const cash=$("payout").value==="cash";const value=tradeSC;const shown=Math.round(value*1.4)+" QAR";
+ const ref=makeRef();
+ $("pickupMessage").innerHTML=`<div class="pickup"><b>✓ Trade request created · ${ref}</b><p>A drone will pick it up today.</p><p class="notice">Waiting for pickup confirmation...</p><b style="color:var(--yellow)">Pickup in progress</b></div>`;
+ toast("Trade request confirmed. Waiting for pickup...");
+ setTimeout(()=>{
+  $("pickupMessage").innerHTML=`<div class="pickup"><b>✓ Product successfully picked up!</b><p>Your item has been collected by the drone.</p><b style="color:var(--green)">Pickup successful</b><p class="notice">Transaction reference: ${ref}</p></div>`;
+  if(!cash)balance+=value;
+  $("balance").textContent=balance;
+  history.unshift({type:"Trade-in",name:name,detail:cash?`Drone pickup successful · ${shown} cash payout`:`Drone pickup successful · +${value} SC`,amount:cash?0:value,cash:cash?"+"+shown+" cash":null,ref:ref});
+  tradeInProgress=false;
+  toast(cash?`Pickup successful! ${shown} cash payout is on its way.`:`Pickup successful! ${value} SC added to your wallet.`);
+ },5000);
+}
+const plans=[
+{id:"Bronze",price:"Free",early:"None",pay:"Standard (about 45%)",ship:"Over 200 QAR",max:"70%",extra:"Wallet and SwapCycle trail"},
+{id:"Student",price:"50 QAR / 6 months",early:"3 hours",pay:"+1 point",ship:"Over 150 QAR",max:"75%",extra:"Discount on books and stationery",note:"Requires a valid student ID."},
+{id:"Silver",price:"100 QAR / 6 months",early:"6 hours",pay:"+2 points",ship:"Over 120 QAR",max:"80%",extra:"Priority inspection"},
+{id:"Gold",price:"250 QAR / 6 months",early:"24 hours",pay:"+4 points",ship:"Over 80 QAR",max:"80%",extra:"Free pickup"},
+{id:"Platinum",price:"500 QAR / 6 months",early:"48 hours",pay:"+6 points",ship:"Always",max:"90%",extra:"Extended warranty on Grade A"}];
+let curPlan="Bronze";
+function rows(p){return [["Early access",p.early],["Credit payout",p.pay],["Free delivery",p.ship],["Max credit share",p.max],["Extras",p.extra]].map(r=>`<div class="pr"><span>${r[0]}</span><b>${escapeHTML(r[1])}</b></div>`).join("")}
+function renderPlans(){const c=plans.find(p=>p.id===curPlan);$("currentPlan").innerHTML=`<div class="eyebrow">YOUR CURRENT PLAN</div><div class="score" style="color:var(--cyan)">${c.id}</div><p class="notice">${c.price==="Free"?"Included with your account. Upgrade any time for more perks.":c.price+" · active (demo)"}</p>`+rows(c);
+$("planGrid").innerHTML=plans.filter(p=>p.id!=="Bronze").map(p=>`<div class="panel plan ${p.id===curPlan?"cur":""}"><div class="eyebrow">${p.id.toUpperCase()}</div><div class="score" style="font-size:20px;color:var(--cyan)">${p.price}</div>${rows(p)}${p.note?`<p class="notice" style="margin:8px 0 0">${p.note}</p>`:""}<button class="btn" style="width:100%;margin-top:12px" ${p.id===curPlan?"disabled":""} onclick="choosePlan('${p.id}')">${p.id===curPlan?"Current plan":"Choose "+p.id}</button></div>`).join("")}
+function choosePlan(id){const p=plans.find(x=>x.id===id);curPlan=id;history.unshift({type:"Membership",name:id+" plan",detail:p.price+" · demo, no payment taken",amount:0,cash:p.price.split(" / ")[0],ref:makeRef()});renderPlans();toast(id+" plan activated (demo).")}
+function renderHistory(){$("history").innerHTML=history.length?history.map(h=>`<div class="history-row"><div><b>${h.type}: ${escapeHTML(h.name)}</b><div class="notice">${escapeHTML(h.detail)} · ${h.ref}</div>${h.type==="Purchase"?track(h):""}</div><b class="${h.amount>=0?"positive":"negative"}">${h.cash||((h.amount>=0?"+":"")+h.amount+" SC")}</b></div>`).join(""):`<div class="empty">No activity yet. Try a demo purchase or trade-in.</div>`;}
+let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",2600);}
+$("balance").textContent=balance;categoryButtons("homeCategories");renderFeatured();setupTrade();$("totalItems").textContent=allItems().length;setInterval(()=>{if(!$("page-activity").classList.contains("hidden"))renderHistory()},2000);
+</script>
+</body>
+</html>
